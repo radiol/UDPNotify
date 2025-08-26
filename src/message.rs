@@ -50,7 +50,7 @@ mod tests {
     #[test]
     fn test_message_creation() {
         let msg = Message::new("test-user".to_string(), "Hello World".to_string());
-        
+
         assert!(!msg.id.is_empty());
         assert_eq!(msg.sender, "test-user");
         assert_eq!(msg.content, "Hello World");
@@ -61,7 +61,7 @@ mod tests {
     fn test_unique_message_ids() {
         let msg1 = Message::new("user1".to_string(), "message1".to_string());
         let msg2 = Message::new("user1".to_string(), "message1".to_string());
-        
+
         assert_ne!(msg1.id, msg2.id);
     }
 
@@ -70,7 +70,7 @@ mod tests {
         let msg = Message::new("test-user".to_string(), "Hello World".to_string());
         let json = msg.to_json().unwrap();
         let deserialized = Message::from_json(&json).unwrap();
-        
+
         assert_eq!(msg, deserialized);
     }
 
@@ -85,10 +85,10 @@ mod tests {
             content: "Test message".to_string(),
             message_type: MessageType::Notification,
         };
-        
+
         // Get local timestamp
         let local_time = msg.local_timestamp();
-        
+
         // Verify that the local time is the same moment in time as UTC
         assert_eq!(local_time.timestamp(), utc_time.timestamp());
         assert_eq!(local_time.timestamp_millis(), utc_time.timestamp_millis());
@@ -98,10 +98,10 @@ mod tests {
     fn test_multiline_message_content() {
         let multiline_content = "Line 1\nLine 2\nLine 3";
         let msg = Message::new("test-user".to_string(), multiline_content.to_string());
-        
+
         assert_eq!(msg.content, multiline_content);
         assert!(msg.content.contains('\n'));
-        
+
         // Test serialization/deserialization preserves line breaks
         let json = msg.to_json().unwrap();
         let deserialized = Message::from_json(&json).unwrap();
@@ -112,7 +112,7 @@ mod tests {
     fn test_empty_and_whitespace_content() {
         let empty_msg = Message::new("user".to_string(), "".to_string());
         assert_eq!(empty_msg.content, "");
-        
+
         let whitespace_msg = Message::new("user".to_string(), "   \n\t   ".to_string());
         assert_eq!(whitespace_msg.content, "   \n\t   ");
         assert!(whitespace_msg.content.trim().is_empty());
@@ -122,10 +122,10 @@ mod tests {
     fn test_japanese_content() {
         let japanese_content = "こんにちは\n日本語のテスト\n改行も含みます";
         let msg = Message::new("テストユーザー".to_string(), japanese_content.to_string());
-        
+
         assert_eq!(msg.content, japanese_content);
         assert_eq!(msg.sender, "テストユーザー");
-        
+
         // Test serialization works with Japanese text
         let json = msg.to_json().unwrap();
         let deserialized = Message::from_json(&json).unwrap();
@@ -138,7 +138,7 @@ mod tests {
         let msg1 = Message::new("user1".to_string(), "First message".to_string());
         std::thread::sleep(std::time::Duration::from_millis(10));
         let msg2 = Message::new("user2".to_string(), "Second message".to_string());
-        
+
         // Second message should have a later timestamp
         assert!(msg2.timestamp > msg1.timestamp);
         assert!(msg2.local_timestamp() > msg1.local_timestamp());

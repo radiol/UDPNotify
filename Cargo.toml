@@ -19,6 +19,8 @@ egui = "0.30"
 tray-icon = "0.19"
 winit = "0.30"
 gethostname = "0.5"
+socket2 = "0.5"
+libc = "0.2"
 
 [dev-dependencies]
 tokio-test = "0.4"
