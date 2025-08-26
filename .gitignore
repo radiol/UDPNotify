@@ -17,3 +17,6 @@ Cargo.lock.bak
 # Font archives and unused font variants
 *.zip
 UDEVGothic_*/
+
+# Claude config
+.clauderc
