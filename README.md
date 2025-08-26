@@ -7,6 +7,10 @@ A multicast-based notification system for LAN communication using Rust and egui.
 - **Multicast Communication**: UDP multicast on 224.0.0.100:8080
 - **Message ID Deduplication**: Automatic duplicate message detection using UUID
 - **Burst Transmission**: 3x burst sending for improved reliability  
+- **Popup Notifications**: Semi-transparent popups for incoming messages in top-right corner
+- **Auto-dismiss Notifications**: Popups automatically disappear after 10 seconds
+- **Manual Dismiss**: Close notifications instantly with the X button
+- **Notification Management**: Maximum 5 simultaneous popups with smart overflow handling
 - **Multiline Input**: Support for multi-line messages with Ctrl+Enter to send
 - **Responsive GUI**: Clean interface that adapts to window size with resizable areas
 - **Dynamic Layout**: Message history and input areas scale with window size
@@ -41,14 +45,18 @@ cargo run
 3. **New Lines**: Press **Enter** to add line breaks within messages
 4. **Resize Window**: Drag window edges to resize - message areas adapt automatically
 5. **View History**: Message history shows all sent and received messages with local timestamps
-6. **Japanese Support**: Type Japanese text normally - UDEV Gothic font handles display
+6. **Popup Notifications**: Incoming messages appear as semi-transparent popups in the top-right corner
+7. **Close Popups**: Click the **✕** button to dismiss notifications immediately, or wait 10 seconds for auto-dismiss
+8. **Japanese Support**: Type Japanese text normally - UDEV Gothic font handles display
 
 ## Architecture
 
-- `src/main.rs` - Main application with GUI and font setup
+- `src/main.rs` - Main application with GUI, font setup, and popup integration
 - `src/message.rs` - Message structure with UUID generation and JSON serialization
 - `src/network.rs` - Multicast sender/receiver with duplicate detection
+- `src/popup.rs` - Popup notification system with expiry management
 - `assets/fonts/` - UDEV Gothic font files for Japanese support
+- `tests/ui_integration_test.rs` - Integration tests for popup functionality
 
 ## Font License
 
