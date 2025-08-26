@@ -1,1 +1,19 @@
 /target
+
+# IDE files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Rust specific
+Cargo.lock.bak
+
+# Font archives and unused font variants
+*.zip
+UDEVGothic_*/
