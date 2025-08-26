@@ -1,5 +1,6 @@
 mod message;
 mod network;
+mod popup;
 
 use eframe::egui;
 use message::Message;
